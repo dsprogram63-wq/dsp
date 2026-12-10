@@ -409,7 +409,7 @@ export default function AdminLoginPage({ onNavigate, onLoginSuccess }) {
                     id="adminEmail"
                     type="email"
                     className="admin-input-field"
-                    placeholder="dahejsupport@gmail.com"
+                    placeholder="admin@example.com"
                     value={adminEmail}
                     onChange={(e) => {
                       setAdminEmail(e.target.value);
@@ -598,7 +598,7 @@ export default function AdminLoginPage({ onNavigate, onLoginSuccess }) {
                     id="resetEmail"
                     type="email"
                     className="admin-input-field"
-                    placeholder="dahejsupport@gmail.com"
+                    placeholder="admin@example.com"
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     disabled={resetOtpSent}
