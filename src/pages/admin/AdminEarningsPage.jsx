@@ -265,19 +265,35 @@ export default function AdminEarningsPage({
       { label: 'Developer Total Payout', key: (p) => formatINR(getDevTotal(p)) },
       { label: 'Developer Paid Amount', key: (p) => formatINR(getDevPaid(p)) },
       { label: 'Developer Remaining Amount', key: (p) => formatINR(getDevRemaining(p)) },
-      { label: 'Developer Payment Status', key: (p) => getDevStatus(p) },
+      {
+        label: 'Developer Payment Status',
+        key: (p) => {
+          const devTotal = getDevTotal(p);
+          const devPaid = getDevPaid(p);
+          const devRemaining = getDevRemaining(p);
+          return devRemaining === 0 && devTotal > 0 ? 'Paid' : devPaid > 0 ? 'Partial' : 'Pending';
+        }
+      },
       { label: 'Developer Transaction ID', key: (p) => p.developerTransactionId || p.transactionId || '—' },
       { label: 'Developer Payment Method', key: (p) => p.developerPaymentMode || '—' },
       { label: 'Assigned QA Tester', key: (p) => p.tester || 'Unassigned' },
       { label: 'Tester Total Payout', key: (p) => formatINR(getTesterTotal(p)) },
       { label: 'Tester Paid Amount', key: (p) => formatINR(getTesterPaid(p)) },
       { label: 'Tester Remaining Amount', key: (p) => formatINR(getTesterRemaining(p)) },
-      { label: 'Tester Payment Status', key: (p) => getTesterStatus(p) },
+      {
+        label: 'Tester Payment Status',
+        key: (p) => {
+          const testerTotal = getTesterTotal(p);
+          const testerPaid = getTesterPaid(p);
+          const testerRemaining = getTesterRemaining(p);
+          return testerRemaining === 0 && testerTotal > 0 ? 'Paid' : testerPaid > 0 ? 'Partial' : 'Pending';
+        }
+      },
       { label: 'Tester Transaction ID', key: (p) => p.testerTransactionId || p.testerTxnId || '—' },
       { label: 'Tester Payment Method', key: (p) => p.testerPaymentMode || '—' }
     ];
 
-    exportToCSV('Dahej_Support_Earnings_Financial_Export', headers, filteredProjects);
+    exportToCSV('Dahej_Support_Earnings_Financial_Export', headers, filtered);
   };
 
   return (

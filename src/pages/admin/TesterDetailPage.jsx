@@ -40,7 +40,7 @@ export default function TesterDetailPage({
   const [toastMessage, setToastMessage] = useState(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isApproveModalOpen, setIsApproveModalOpen] = useState(false);
-  const t = tester || initialTesters[0];
+  const t = tester;
 
   if (!t) {
     return (

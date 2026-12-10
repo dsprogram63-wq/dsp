@@ -45,7 +45,7 @@ import { exportFullProjectArchive } from '../../utils/exportUtils';
 import { initialDevelopers } from '../../data/adminMockData';
 import { initialTesters } from '../../data/testerMockData';
 import { downloadProjectDocument, getDocPreviewSource } from '../../utils/documentDownloadHelper';
-import { getRevisionSource } from '../../utils/projectStatusUtils';
+import { getRevisionSource, getAdminProjectStatus } from '../../utils/projectStatusUtils';
 import { 
   sendProjectAssignmentNotifications,
   sendDeveloperDeadlineWarningEmail,
@@ -281,10 +281,16 @@ export default function AdminProjectDetailPage({
     !hasUnresolvedIssues
   );
 
+  const hasRevisionFlags = Boolean(
+    testingStatusLower === 'changes requested' ||
+    statusLower === 'revision required' ||
+    project.adminRejected
+  );
+
   // 1. Developer is submitted ONLY when developer has completed milestone work and formally submitted
   const isDevSubmitted = Boolean(
     isDevWorkDone ||
-    (!isRevision && (
+    (!hasRevisionFlags && (
       project.developerSubmitted === true ||
       project.freelancerSubmitted === true ||
       (project.developerSubmission || '').toLowerCase() === 'submitted' ||
@@ -302,7 +308,7 @@ export default function AdminProjectDetailPage({
   const isTesterSubmitted = Boolean(
     isTesterFinalized ||
     ((project.testingProgress === 100 || allQAPassed) && isDevSubmitted && !hasUnresolvedIssues) ||
-    (!isRevision && (
+    (!hasRevisionFlags && (
       testingStatusLower === 'tester approved' ||
       testingStatusLower === 'finalized' ||
       statusLower === 'finalized' ||
@@ -325,11 +331,7 @@ export default function AdminProjectDetailPage({
     testingStatusLower === 'tester approved'
   );
 
-  const isRevision = !isFinalizedOrApproved && !isDevWorkDone && Boolean(
-    testingStatusLower === 'changes requested' || 
-    statusLower === 'revision required' || 
-    project.adminRejected
-  );
+  const isRevision = !isFinalizedOrApproved && !isDevWorkDone && hasRevisionFlags;
 
   // 4. Strict Project Locked / Finalized check: Once developer & tester are done, or project is finalized/approved/completed
   const isFinalizedOrLocked = Boolean(

@@ -22,7 +22,8 @@ import {
   Trash2,
   Globe,
   X,
-  Image as ImageIcon
+  Image as ImageIcon,
+  AlertCircle
 } from 'lucide-react';
 import StatusBadge from '../../components/portal/StatusBadge';
 import RevisionModal from '../../components/admin/RevisionModal';
